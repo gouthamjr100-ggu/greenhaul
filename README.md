@@ -17,3 +17,19 @@ The recommended first build slice is a manually-operated marketplace loop:
 5. Payment is captured
 
 This keeps the POC narrow and gets real market learning before investing in automation or AI.
+
+## Supabase Enablement
+
+The app now supports two booking storage modes:
+
+- Local fallback: writes to `data/bookings.json`
+- Supabase: used automatically when `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are present
+
+Setup:
+
+1. Copy `.env.example` to `.env.local`
+2. Create a Supabase project
+3. Run `supabase/schema.sql` in the SQL editor
+4. Fill in the server-side environment variables
+
+If those variables are absent, the app keeps using local JSON storage so development stays unblocked.

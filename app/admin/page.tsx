@@ -1,19 +1,5 @@
-const bookings = [
-  {
-    id: "GH-1041",
-    customer: "Priya S.",
-    route: "Tempe -> Chandler",
-    status: "Needs assignment",
-    eta: "Saturday, 10-12",
-  },
-  {
-    id: "GH-1040",
-    customer: "Marco B.",
-    route: "Scottsdale -> Scottsdale",
-    status: "Driver en route",
-    eta: "ASAP",
-  },
-];
+import { formatCents } from "@/lib/booking-model";
+import { listBookings } from "@/lib/bookings-store";
 
 const drivers = [
   { name: "Dan M.", vehicle: "Pickup", status: "Available in Tempe" },
@@ -21,7 +7,11 @@ const drivers = [
   { name: "Rachel Fleet 1", vehicle: "Cargo truck", status: "Available in 20 min" },
 ];
 
-export default function AdminPage() {
+export const dynamic = "force-dynamic";
+
+export default async function AdminPage() {
+  const bookings = await listBookings();
+
   return (
     <main className="workspace-shell">
       <header className="workspace-header">
@@ -39,22 +29,36 @@ export default function AdminPage() {
         <div className="list-card">
           <div className="list-card-header">
             <h2>Booking queue</h2>
-            <span>Live</span>
+            <span>{bookings.length} total</span>
           </div>
           <div className="job-list">
-            {bookings.map((booking) => (
-              <article className="job-card" key={booking.id}>
-                <div>
-                  <span>{booking.id}</span>
-                  <strong>{booking.customer}</strong>
-                  <p>{booking.route}</p>
-                </div>
-                <div>
-                  <span>{booking.eta}</span>
-                  <strong>{booking.status}</strong>
-                </div>
+            {bookings.length === 0 ? (
+              <article className="empty-card">
+                <strong>No live bookings yet</strong>
+                <p>
+                  New submissions from the customer flow will land here for manual
+                  dispatch.
+                </p>
               </article>
-            ))}
+            ) : (
+              bookings.map((booking) => (
+                <article className="job-card" key={booking.id}>
+                  <div>
+                    <span>{booking.id}</span>
+                    <strong>
+                      {booking.pickupAddress} to {booking.dropoffAddress}
+                    </strong>
+                    <p>
+                      {booking.loadingHelp ? "Loading help needed" : "No loading help"}
+                    </p>
+                  </div>
+                  <div>
+                    <span>{formatCents(booking.estimatedPriceCents)}</span>
+                    <strong>{booking.status}</strong>
+                  </div>
+                </article>
+              ))
+            )}
           </div>
         </div>
 

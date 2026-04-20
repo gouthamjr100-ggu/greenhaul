@@ -350,6 +350,32 @@ textarea {
   line-height: 1.6;
 }
 
+.success-card,
+.empty-card {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(201, 244, 106, 0.24), rgba(255, 250, 240, 0.9));
+}
+
+.success-card h2 {
+  margin: 8px 0 10px;
+  font-size: 2rem;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.success-card p,
+.empty-card p,
+.empty-card strong {
+  margin: 0;
+}
+
+.error-text {
+  margin: 14px 0 0;
+  color: #9a2f2f;
+  font-weight: 600;
+}
+
 .accent-green {
   background:
     linear-gradient(135deg, rgba(201, 244, 106, 0.45), rgba(31, 143, 99, 0.16)),
