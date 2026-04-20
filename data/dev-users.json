@@ -1,0 +1,20 @@
+[
+  {
+    "id": "usr_customer_demo",
+    "name": "Priya Sharma",
+    "email": "customer@greenhaul.local",
+    "role": "customer"
+  },
+  {
+    "id": "usr_driver_demo",
+    "name": "Dan Morales",
+    "email": "driver@greenhaul.local",
+    "role": "driver"
+  },
+  {
+    "id": "usr_admin_demo",
+    "name": "Rachel Ops",
+    "email": "admin@greenhaul.local",
+    "role": "admin"
+  }
+]

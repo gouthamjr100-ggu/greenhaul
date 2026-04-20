@@ -33,3 +33,13 @@ Setup:
 4. Fill in the server-side environment variables
 
 If those variables are absent, the app keeps using local JSON storage so development stays unblocked.
+
+## Auth And Roles
+
+The app now has role-aware route protection:
+
+- `/book`: customer only
+- `/driver`: driver only
+- `/admin`: admin only
+
+Login currently uses local demo sessions by default, with demo users sourced from `data/dev-users.json`. When Supabase is configured, the login page can also read role profiles from the `profiles` table created by `supabase/schema.sql`.

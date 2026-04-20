@@ -1,3 +1,10 @@
+create table if not exists public.profiles (
+  id text primary key,
+  full_name text not null,
+  email text not null unique,
+  role text not null check (role in ('customer', 'driver', 'admin'))
+);
+
 create table if not exists public.bookings (
   id text primary key,
   pickup_address text not null,
@@ -12,3 +19,14 @@ create table if not exists public.bookings (
 );
 
 create index if not exists bookings_created_at_idx on public.bookings (created_at desc);
+
+insert into public.profiles (id, full_name, email, role)
+values
+  ('usr_customer_demo', 'Priya Sharma', 'customer@greenhaul.local', 'customer'),
+  ('usr_driver_demo', 'Dan Morales', 'driver@greenhaul.local', 'driver'),
+  ('usr_admin_demo', 'Rachel Ops', 'admin@greenhaul.local', 'admin')
+on conflict (id) do update
+set
+  full_name = excluded.full_name,
+  email = excluded.email,
+  role = excluded.role;

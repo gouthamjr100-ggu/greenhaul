@@ -1,3 +1,4 @@
+import { requireUser } from "@/lib/auth";
 import { formatCents } from "@/lib/booking-model";
 import { listBookings } from "@/lib/bookings-store";
 
@@ -10,6 +11,7 @@ const drivers = [
 export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
+  const user = await requireUser(["admin"]);
   const bookings = await listBookings();
 
   return (
@@ -17,11 +19,11 @@ export default async function AdminPage() {
       <header className="workspace-header">
         <div>
           <span className="eyebrow">Admin dispatch</span>
-          <h1>Manual operations first</h1>
+          <h1>{user.name}&apos;s dispatch console</h1>
         </div>
         <p>
-          The first admin surface exists to keep fulfillment real before we
-          automate matching.
+          This route is admin-only. The first admin surface exists to keep
+          fulfillment real before we automate matching.
         </p>
       </header>
 

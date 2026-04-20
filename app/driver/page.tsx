@@ -1,3 +1,5 @@
+import { requireUser } from "@/lib/auth";
+
 const jobs = [
   {
     id: "GH-1041",
@@ -13,17 +15,19 @@ const jobs = [
   },
 ];
 
-export default function DriverPage() {
+export default async function DriverPage() {
+  const user = await requireUser(["driver"]);
+
   return (
     <main className="workspace-shell">
       <header className="workspace-header">
         <div>
           <span className="eyebrow">Driver flow</span>
-          <h1>Driver dashboard stub</h1>
+          <h1>{user.name}&apos;s driver dashboard</h1>
         </div>
         <p>
-          This surface is focused on availability, payout clarity, and fast job
-          acceptance on mobile.
+          This route is driver-only and is focused on availability, payout clarity,
+          and fast job acceptance on mobile.
         </p>
       </header>
 

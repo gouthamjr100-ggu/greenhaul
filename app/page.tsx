@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { getCurrentSessionUser, getRoleHome } from "@/lib/auth";
+
 const launchStats = [
   { label: "Launch market", value: "Tempe first" },
   { label: "Dispatch model", value: "Manual fallback" },
@@ -30,7 +32,11 @@ const routes = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const user = await getCurrentSessionUser();
+  const primaryHref = user ? getRoleHome(user.role) : "/login";
+  const primaryLabel = user ? `Open ${user.role} workspace` : "Choose a role";
+
   return (
     <main className="page-shell">
       <section className="hero">
@@ -42,9 +48,14 @@ export default function HomePage() {
             deliveries. We are starting with a single-city, truck-first product
             designed to prove real demand before we add anything extra.
           </p>
+          {user ? (
+            <div className="role-banner">
+              Signed in as <strong>{user.name}</strong> on the <strong>{user.role}</strong> track.
+            </div>
+          ) : null}
           <div className="hero-actions">
-            <Link className="button button-primary" href="/book">
-              Start a booking
+            <Link className="button button-primary" href={primaryHref}>
+              {primaryLabel}
             </Link>
             <Link className="button button-secondary" href="/admin">
               View dispatch flow
