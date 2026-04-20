@@ -1,0 +1,394 @@
+:root {
+  --bg: #f3efe5;
+  --surface: rgba(255, 252, 246, 0.82);
+  --surface-strong: #fffaf0;
+  --text: #18211d;
+  --muted: #5f6d65;
+  --border: rgba(24, 33, 29, 0.12);
+  --green: #1f8f63;
+  --green-dark: #0d5b3e;
+  --leaf: #c9f46a;
+  --sand: #efe3c6;
+  --shadow: 0 22px 60px rgba(22, 34, 28, 0.12);
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --radius-sm: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(201, 244, 106, 0.35), transparent 26%),
+    radial-gradient(circle at right 15%, rgba(31, 143, 99, 0.12), transparent 22%),
+    linear-gradient(180deg, #f7f1e4 0%, #f2eee4 100%);
+  color: var(--text);
+  font-family:
+    "Avenir Next",
+    "Segoe UI",
+    sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+main {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.page-shell,
+.workspace-shell {
+  padding: 32px 0 64px;
+}
+
+.hero,
+.workspace-grid,
+.admin-grid,
+.section-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.hero {
+  grid-template-columns: 1.5fr 1fr;
+  align-items: stretch;
+  padding: 24px 0 40px;
+}
+
+.hero-copy,
+.hero-panel,
+.form-card,
+.side-panel,
+.dashboard-card,
+.list-card,
+.feature-card,
+.route-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+}
+
+.hero-copy {
+  padding: 48px;
+  background:
+    linear-gradient(135deg, rgba(255, 250, 240, 0.92), rgba(247, 241, 228, 0.86)),
+    linear-gradient(135deg, rgba(31, 143, 99, 0.08), transparent);
+}
+
+.hero-copy h1,
+.workspace-header h1,
+.section-heading h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 0.95;
+}
+
+.hero-copy h1 {
+  font-size: clamp(3rem, 6vw, 5.8rem);
+  max-width: 10ch;
+}
+
+.hero-text,
+.workspace-header p,
+.feature-card p,
+.route-card p,
+.job-card p,
+.dashboard-card p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.hero-actions,
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.button-primary {
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  color: #f6fff6;
+}
+
+.button-secondary {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.hero-panel,
+.side-panel {
+  padding: 28px;
+}
+
+.panel-kicker,
+.eyebrow,
+.route-label,
+.step-chip,
+.job-card span,
+.summary-card span,
+.stat-card span,
+.dashboard-card span {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.stat-grid,
+.route-grid,
+.feature-list,
+.option-grid,
+.panel-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.stat-card,
+.summary-card,
+.job-card,
+.option-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-strong);
+}
+
+.stat-card {
+  padding: 16px;
+}
+
+.stat-card strong,
+.summary-card strong,
+.job-card strong,
+.dashboard-card strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.1rem;
+}
+
+.callout {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(201, 244, 106, 0.42), rgba(31, 143, 99, 0.12));
+  line-height: 1.55;
+}
+
+.section-grid {
+  padding: 18px 0 20px;
+}
+
+.section-heading {
+  display: grid;
+  gap: 10px;
+}
+
+.section-heading h2 {
+  font-size: clamp(2rem, 3.2vw, 3.4rem);
+  max-width: 12ch;
+}
+
+.feature-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.feature-card,
+.route-card {
+  padding: 24px;
+}
+
+.feature-badge {
+  width: 52px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--green), var(--leaf));
+}
+
+.route-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.route-card h3,
+.list-card-header h2 {
+  margin: 14px 0 8px;
+  font-size: 1.4rem;
+}
+
+.workspace-header {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.workspace-header h1 {
+  font-size: clamp(2.4rem, 4vw, 4rem);
+}
+
+.workspace-grid {
+  grid-template-columns: 1.5fr 0.8fr;
+  align-items: start;
+}
+
+.admin-grid {
+  grid-template-columns: 1.25fr 1fr;
+}
+
+.form-card,
+.list-card {
+  padding: 24px;
+}
+
+.step-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.step-chip {
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(24, 33, 29, 0.06);
+}
+
+.step-chip.active,
+.option-card.active {
+  background: rgba(31, 143, 99, 0.12);
+  border-color: rgba(31, 143, 99, 0.45);
+}
+
+.form-section,
+.job-list {
+  display: grid;
+  gap: 16px;
+}
+
+.field-label {
+  margin: 0;
+  font-weight: 700;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fffef9;
+  padding: 14px 16px;
+  font: inherit;
+  color: var(--text);
+}
+
+.option-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.option-card {
+  padding: 18px;
+  text-align: left;
+}
+
+.option-card strong,
+.option-card span {
+  display: block;
+}
+
+.option-card span {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.summary-card,
+.job-card {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+}
+
+.bullet-list {
+  display: grid;
+  gap: 12px;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+
+.accent-green {
+  background:
+    linear-gradient(135deg, rgba(201, 244, 106, 0.45), rgba(31, 143, 99, 0.16)),
+    var(--surface);
+}
+
+.dashboard-card {
+  padding: 24px;
+}
+
+.list-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.job-card {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+}
+
+@media (max-width: 960px) {
+  .hero,
+  .workspace-grid,
+  .admin-grid,
+  .feature-list,
+  .route-grid,
+  .option-grid,
+  .job-card {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy {
+    padding: 32px 24px;
+  }
+
+  .hero-copy h1 {
+    max-width: none;
+  }
+}
