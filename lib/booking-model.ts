@@ -47,11 +47,23 @@ export type BookingFormInput = {
   notes: string;
 };
 
+export const bookingStatuses = [
+  "submitted",
+  "assigned",
+  "in_progress",
+  "delivered",
+] as const;
+
+export type BookingStatus = (typeof bookingStatuses)[number];
+
 export type BookingRecord = BookingFormInput & {
   id: string;
-  status: "submitted" | "assigned" | "in_progress" | "delivered";
+  status: BookingStatus;
+  assignedDriverId: string | null;
+  assignedDriverName: string | null;
   estimatedPriceCents: number;
   createdAt: string;
+  updatedAt: string;
 };
 
 const BASE_FARE_CENTS = 5800;
@@ -80,4 +92,23 @@ export function formatCents(amountCents: number) {
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
   }).format(amountCents / 100);
+}
+
+export function getStatusLabel(status: BookingStatus) {
+  switch (status) {
+    case "submitted":
+      return "Submitted";
+    case "assigned":
+      return "Assigned";
+    case "in_progress":
+      return "In progress";
+    case "delivered":
+      return "Delivered";
+    default:
+      return status;
+  }
+}
+
+export function getDriverPayout(amountCents: number) {
+  return Math.round(amountCents * 0.72);
 }

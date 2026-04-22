@@ -3,8 +3,14 @@ import "server-only";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-import { BookingFormInput, BookingRecord, getBookingEstimate } from "./booking-model";
-import { getSupabaseAdminClient, hasSupabaseServerEnv } from "./supabase-server";
+import { prepareBookingUpdate } from "./booking-updates.ts";
+import { getBookingEstimate } from "./booking-model.ts";
+import type {
+  BookingFormInput,
+  BookingRecord,
+} from "./booking-model.ts";
+import type { BookingUpdateInput } from "./booking-updates.ts";
+import { getSupabaseAdminClient, hasSupabaseServerEnv } from "./supabase-server.ts";
 
 const dataDirectory = path.join(process.cwd(), "data");
 const bookingsPath = path.join(dataDirectory, "bookings.json");
@@ -18,8 +24,11 @@ type BookingRow = {
   timing: BookingRecord["timing"];
   notes: string;
   status: BookingRecord["status"];
+  assigned_driver_id: string | null;
+  assigned_driver_name: string | null;
   estimated_price_cents: number;
   created_at: string;
+  updated_at: string;
 };
 
 async function ensureBookingsFile() {
@@ -60,8 +69,11 @@ function mapBookingRow(row: BookingRow): BookingRecord {
     timing: row.timing,
     notes: row.notes,
     status: row.status,
+    assignedDriverId: row.assigned_driver_id,
+    assignedDriverName: row.assigned_driver_name,
     estimatedPriceCents: row.estimated_price_cents,
     createdAt: row.created_at,
+    updatedAt: row.updated_at ?? row.created_at,
   };
 }
 
@@ -75,8 +87,11 @@ function toBookingRow(record: BookingRecord): BookingRow {
     timing: record.timing,
     notes: record.notes,
     status: record.status,
+    assigned_driver_id: record.assignedDriverId,
+    assigned_driver_name: record.assignedDriverName,
     estimated_price_cents: record.estimatedPriceCents,
     created_at: record.createdAt,
+    updated_at: record.updatedAt,
   };
 }
 
@@ -86,7 +101,7 @@ export async function listBookings() {
     const { data, error } = await supabase
       .from("bookings")
       .select(
-        "id, pickup_address, dropoff_address, load_size, loading_help, timing, notes, status, estimated_price_cents, created_at",
+        "id, pickup_address, dropoff_address, load_size, loading_help, timing, notes, status, assigned_driver_id, assigned_driver_name, estimated_price_cents, created_at, updated_at",
       )
       .order("created_at", { ascending: false });
 
@@ -105,8 +120,11 @@ export async function createBooking(input: BookingFormInput) {
     ...input,
     id: buildBookingId(),
     status: "submitted",
+    assignedDriverId: null,
+    assignedDriverName: null,
     estimatedPriceCents: getBookingEstimate(input),
     createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
   };
 
   if (hasSupabaseServerEnv()) {
@@ -115,7 +133,7 @@ export async function createBooking(input: BookingFormInput) {
       .from("bookings")
       .insert(toBookingRow(booking))
       .select(
-        "id, pickup_address, dropoff_address, load_size, loading_help, timing, notes, status, estimated_price_cents, created_at",
+        "id, pickup_address, dropoff_address, load_size, loading_help, timing, notes, status, assigned_driver_id, assigned_driver_name, estimated_price_cents, created_at, updated_at",
       )
       .single();
 
@@ -130,4 +148,58 @@ export async function createBooking(input: BookingFormInput) {
   await writeBookings([booking, ...bookings]);
 
   return booking;
+}
+
+export async function updateBooking(bookingId: string, input: BookingUpdateInput) {
+  if (hasSupabaseServerEnv()) {
+    const bookings = await listBookings();
+    const current = bookings.find((booking) => booking.id === bookingId);
+
+    if (!current) {
+      throw new Error("Booking not found.");
+    }
+
+    const next = prepareBookingUpdate(current, input);
+    const updatedAt = new Date().toISOString();
+    const supabase = getSupabaseAdminClient();
+    const { data, error } = await supabase
+      .from("bookings")
+      .update({
+        status: next.status,
+        assigned_driver_id: next.assignedDriverId,
+        assigned_driver_name: next.assignedDriverName,
+        updated_at: updatedAt,
+      })
+      .eq("id", bookingId)
+      .select(
+        "id, pickup_address, dropoff_address, load_size, loading_help, timing, notes, status, assigned_driver_id, assigned_driver_name, estimated_price_cents, created_at, updated_at",
+      )
+      .single();
+
+    if (error) {
+      throw new Error(`Failed to update booking in Supabase: ${error.message}`);
+    }
+
+    return mapBookingRow(data as BookingRow);
+  }
+
+  const bookings = await readBookings();
+  const current = bookings.find((booking) => booking.id === bookingId);
+
+  if (!current) {
+    throw new Error("Booking not found.");
+  }
+
+  const next = prepareBookingUpdate(current, input);
+  const updatedBooking: BookingRecord = {
+    ...current,
+    ...next,
+    updatedAt: new Date().toISOString(),
+  };
+
+  await writeBookings(
+    bookings.map((booking) => (booking.id === bookingId ? updatedBooking : booking)),
+  );
+
+  return updatedBooking;
 }

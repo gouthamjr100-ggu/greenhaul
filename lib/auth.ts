@@ -6,7 +6,7 @@ import path from "node:path";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { getSupabaseAdminClient, hasSupabaseServerEnv } from "./supabase-server";
+import { getSupabaseAdminClient, hasSupabaseServerEnv } from "./supabase-server.ts";
 
 export const SESSION_COOKIE = "greenhaul_session";
 

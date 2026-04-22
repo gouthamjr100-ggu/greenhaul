@@ -14,9 +14,17 @@ create table if not exists public.bookings (
   timing text not null check (timing in ('now', 'today', 'tomorrow')),
   notes text not null default '',
   status text not null default 'submitted' check (status in ('submitted', 'assigned', 'in_progress', 'delivered')),
+  assigned_driver_id text,
+  assigned_driver_name text,
   estimated_price_cents integer not null,
-  created_at timestamptz not null default timezone('utc', now())
+  created_at timestamptz not null default timezone('utc', now()),
+  updated_at timestamptz not null default timezone('utc', now())
 );
+
+alter table public.bookings
+  add column if not exists assigned_driver_id text,
+  add column if not exists assigned_driver_name text,
+  add column if not exists updated_at timestamptz not null default timezone('utc', now());
 
 create index if not exists bookings_created_at_idx on public.bookings (created_at desc);
 
